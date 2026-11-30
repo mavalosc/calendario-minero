@@ -1,0 +1,11 @@
+# --- Calendario: que el navegador busque siempre la versión nueva ---
+# Agregar AL FINAL del .htaccess que ya existe en public_html/apps/calendario
+# (no reemplazarlo: ese archivo tiene las reglas de https).
+# El navegador sigue guardando las páginas, pero antes de usarlas pregunta
+# al servidor si cambiaron (si no cambiaron, la respuesta es mínima).
+<IfModule mod_headers.c>
+  <FilesMatch "\.(html|js)$">
+    Header set Cache-Control "no-cache"
+  </FilesMatch>
+</IfModule>
+# --- fin ---

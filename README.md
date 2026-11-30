@@ -53,3 +53,6 @@ Ciclos (D = día, N = noche, X = descanso; todos los descansos tienen el mismo c
 
 ## Dentro del sitio (desde la versión 1.8)
 La página https://supervisorescandelarialmc.cl/home/apps/calendario/ muestra la app en un recuadro (iframe). Cuando la app detecta que está en un recuadro, agrega la clase `en-sitio` (el panel deja de tener barra propia) y le envía su alto al sitio con `postMessage({ tipo: "ssup-app-alto", alto })`, para que el recuadro se estire y haya una sola barra de desplazamiento. Abierta directo en el subdominio funciona igual que antes.
+
+## Caché del navegador
+`htaccess-agregar.txt` trae un bloque para pegar al final del `.htaccess` del servidor (`public_html/apps/calendario`). Hace que el navegador revise si `index.html` y los `.js` cambiaron cada vez que se abre la página, para que una versión nueva se vea sin Ctrl+F5. Las imágenes siguen guardándose normalmente.
