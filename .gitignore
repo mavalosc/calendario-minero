@@ -1,0 +1,15 @@
+# Material de diseño de terceros (licencias de stock): no se publica
+navidad/
+sep/
+# Bocetos y pruebas de diseño
+bocetos/
+# Logos originales en alta resolución (la app usa logos.js)
+CCMC.png
+LMC.png
+# Notas internas de publicación en el hosting
+HANDOFF-PUBLICACION.md
+# Planillas y paquetes: nunca subir datos personales
+*.xlsx
+*.xls
+*.csv
+*.zip

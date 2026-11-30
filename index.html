@@ -1,0 +1,905 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Calendario imprimible · Supervisores Candelaria</title>
+<meta name="description" content="Calendario imprimible anual y mensual con feriados de Chile (Región de Atacama) y turnos mineros 4x3, 4x4, 7x7, 10x10, 14x14, 8x6 y 10x5, y listado de cumpleaños. App de www.supervisorescandelarialmc.cl.">
+<meta name="author" content="Manuel Ávalos C.">
+<meta name="publisher" content="www.supervisorescandelarialmc.cl">
+<meta name="copyright" content="www.supervisorescandelarialmc.cl">
+<meta name="application-name" content="Calendario imprimible · Supervisores Candelaria">
+<meta name="keywords" content="calendario, feriados Chile, Atacama, turno 4x4, turno 4x3, turno 7x7, turno 10x10, turno 14x14, sindicato, supervisores, Candelaria, LMC, CCMC">
+<link rel="author" href="https://www.supervisorescandelarialmc.cl">
+<!-- App de www.supervisorescandelarialmc.cl · Desarrollada por Manuel Ávalos C. -->
+<!-- Última actualización: versión 1.9 del 2026-nov-30 -->
+<style id="estilo-pagina"></style>
+<style>
+:root{--accent:#1f5f8b;--hol:#c62828;--hol-bg:color-mix(in srgb,var(--hol) 9%,#fff);--line:#b9c2cc;--muted:#7a8590}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{font-family:"Segoe UI",system-ui,-apple-system,Roboto,Arial,sans-serif;background:#e6eaee;color:#1d232a}
+.app{display:flex;min-height:100vh}
+
+/* ---------- Panel de controles ---------- */
+.panel{width:330px;flex:none;background:#fff;border-right:1px solid #d5dbe1;padding:18px 18px 40px;height:100vh;overflow:auto;position:sticky;top:0}
+.panel h1{font-size:18px;margin:0 0 4px}
+.panel .ayuda{font-size:12px;color:#5d6873;margin:0 0 14px}
+.grupo{border-top:1px solid #e3e7eb;padding:12px 0}
+.grupo>label,.grupo>.lbl{display:block;font-size:12px;font-weight:600;color:#45505b;margin:0 0 6px;text-transform:uppercase;letter-spacing:.04em}
+.fila{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+input[type=number],input[type=text],select,textarea{width:100%;font:inherit;font-size:14px;padding:7px 9px;border:1px solid #c7cfd6;border-radius:6px;background:#fff;color:inherit}
+input[type=file]{max-width:100%;font-size:12.5px}
+textarea{min-height:64px;resize:vertical;font-family:Consolas,monospace;font-size:12px}
+.seg{display:flex;border:1px solid #c7cfd6;border-radius:6px;overflow:hidden;width:100%}
+.seg label{flex:1;text-align:center;font-size:13px;padding:7px 4px;cursor:pointer;border-left:1px solid #c7cfd6;user-select:none}
+.seg label:first-child{border-left:0}
+.seg label.ancho{flex:1.6}
+.seg label.corto{flex:.7}
+.seg label{white-space:nowrap}
+.seg input{display:none}
+.seg input:checked+span{font-weight:700}
+.seg label:has(input:checked){background:var(--accent);color:#fff}
+.chk{display:flex;gap:8px;align-items:center;font-size:13px;margin:4px 0;cursor:pointer}
+.rango{display:flex;align-items:center;gap:8px;font-size:12px;color:#5d6873;margin-top:6px}
+.rango input{flex:1}
+button{font:inherit;font-size:14px;border:1px solid #c7cfd6;background:#f4f6f8;border-radius:6px;padding:7px 12px;cursor:pointer}
+button.primario{background:var(--accent);color:#fff;border-color:var(--accent);font-weight:600;width:100%;padding:11px;font-size:15px}
+.nota{font-size:11.5px;color:#5d6873;line-height:1.45;margin-top:8px}
+.lista-fer{font-size:12px;line-height:1.5;margin:0;padding:0;list-style:none;max-height:260px;overflow:auto}
+.lista-fer li{display:flex;gap:6px}
+.lista-fer b{min-width:92px;font-weight:600;color:var(--hol)}
+.btn-manual{display:block;text-align:center;font-size:13px;font-weight:600;color:var(--accent);background:color-mix(in srgb,var(--accent) 9%,#fff);border:1px solid color-mix(in srgb,var(--accent) 35%,#fff);border-radius:6px;padding:8px;margin:0 0 14px;text-decoration:none}
+.btn-manual:hover{background:color-mix(in srgb,var(--accent) 16%,#fff)}
+.creditos{border-top:1px solid #e3e7eb;margin-top:6px;padding-top:16px;text-align:center}
+.creditos .logos-sind{display:flex;justify-content:center;align-items:center;gap:22px;margin-bottom:10px}
+.creditos .logos-sind img{height:64px;width:auto;object-fit:contain}
+.creditos p{font-size:11.5px;color:#5d6873;line-height:1.5;margin:0}
+.creditos a{color:var(--accent);font-weight:600;text-decoration:none}
+.oculto{display:none!important}
+
+/* ---------- Vista previa ---------- */
+.preview{flex:1;padding:24px;overflow:auto;min-width:0}
+.hojas{display:flex;flex-direction:column;align-items:center;gap:.4in}
+
+/* ---------- Página (medidas reales en pulgadas) ---------- */
+.page{width:var(--pw);height:var(--ph);padding:var(--pad);background:#fff;box-shadow:0 2px 10px rgba(0,0,0,.18);display:flex;flex-direction:column;overflow:hidden;position:relative;font-size:calc(10pt*var(--s));-webkit-print-color-adjust:exact;print-color-adjust:exact}
+.foto{flex:none;overflow:hidden;border-radius:calc(4pt*var(--s));margin-bottom:calc(.18in*var(--s));background:#eef1f4}
+.foto img{width:100%;height:100%;object-fit:cover;display:block;user-select:none;-webkit-user-drag:none}
+@media screen{.foto{cursor:grab}.foto.arrastrando{cursor:grabbing}}
+.paletas{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+.paletas label{display:flex;align-items:center;gap:8px;border:1px solid #c7cfd6;border-radius:6px;padding:6px 8px;font-size:12.5px;cursor:pointer}
+.paletas input{display:none}
+.paletas label:has(input:checked){border-color:#1d232a;box-shadow:0 0 0 1px #1d232a;font-weight:600}
+.paletas .mu{display:flex;flex:none}
+.paletas .mu i{width:14px;height:22px;display:block}
+.paletas .mu i:first-child{border-radius:4px 0 0 4px}.paletas .mu i:last-child{border-radius:0 4px 4px 0}
+.pie{flex:none;display:flex;align-items:flex-end;gap:calc(.2in*var(--s));margin-top:calc(.12in*var(--s))}
+.pie .logo{height:calc(.75in*var(--s));width:auto;flex:none;display:block}
+.pie.mens .logo{height:calc(.6in*var(--s))}
+.pie .info{flex:none;margin-left:auto;display:flex;flex-direction:column;align-items:flex-end;gap:calc(3pt*var(--s));text-align:right}
+.pie .web{font-size:calc(8.5pt*var(--s));font-weight:700;color:var(--accent);letter-spacing:.02em}
+.leyenda{display:flex;flex-wrap:wrap;justify-content:flex-end;align-items:center;gap:calc(3pt*var(--s)) calc(7pt*var(--s));font-size:calc(7.5pt*var(--s));color:#3b4651}
+.leyenda b{font-weight:700}
+.leyenda span{display:inline-flex;align-items:center;gap:calc(3pt*var(--s))}
+.leyenda i{display:inline-block;width:calc(9pt*var(--s));height:calc(9pt*var(--s));border-radius:2px;border:1px solid rgba(0,0,0,.12)}
+/* Colores de turno (iguales en todas las paletas) */
+:root{--tD:#ffe7a0;--tDt:#7a5400;--tN:#d3dbf5;--tNt:#283a80;--tX:#e2f2e5;--tXt:#2c6a3c}
+.t-D{background:var(--tD)!important}.t-N{background:var(--tN)!important}.t-X{background:var(--tX)!important}
+.page.lado{flex-direction:row}
+.page.lado .foto{height:100%!important;margin:0 calc(.25in*var(--s)) 0 0}
+.cuerpo{flex:1;display:flex;flex-direction:column;min-height:0;min-width:0}
+
+/* Anual */
+.titulo{display:flex;align-items:baseline;justify-content:space-between;gap:12px;border-bottom:calc(2pt*var(--s)) solid var(--accent);padding-bottom:calc(4pt*var(--s));margin-bottom:calc(.16in*var(--s))}
+.titulo .t{font-size:calc(26pt*var(--s));font-weight:800;color:var(--accent);line-height:1;letter-spacing:-.01em}
+.titulo .st{font-size:calc(11pt*var(--s));color:#4b5661;text-align:right;display:flex;flex-direction:column;align-items:flex-end;gap:calc(3pt*var(--s))}
+.titulo{align-items:flex-end}
+.ygrid{flex:1;display:grid;min-height:0;gap:calc(.16in*var(--s)) calc(.24in*var(--s))}
+/* Cada mes en miniatura escala su letra según el espacio disponible (así la foto no deforma la grilla) */
+.mini{container-type:size;min-height:0;min-width:0;overflow:hidden}
+.mini-in{height:100%;display:flex;flex-direction:column}
+.mini .mn{font-weight:700;color:var(--accent);font-size:min(calc(10.5pt*var(--s)),8.5cqh,9cqw);text-transform:uppercase;letter-spacing:.07em;border-bottom:1px solid var(--line);padding-bottom:1px;margin-bottom:1px;white-space:nowrap}
+.mgrid{flex:1;display:grid;grid-template-columns:repeat(7,minmax(0,1fr));grid-template-rows:auto repeat(6,minmax(0,1fr));text-align:center;align-items:center;justify-items:center;font-size:min(calc(8.5pt*var(--s)),6.6cqh,6.8cqw);min-height:0}
+.mgrid .h{font-weight:700;color:var(--muted);font-size:.82em}
+.mgrid .d{width:100%;height:100%;display:grid;place-items:center}
+.mgrid .d i{font-style:normal;display:inline-grid;place-items:center;width:1.75em;height:1.75em;border-radius:50%}
+.mgrid .d.dom{color:var(--hol)}
+.mgrid .d.fer i{background:var(--hol);color:#fff;font-weight:700}
+.mgrid .d.fuera{color:#c9cfd5}
+.lfer{flex:1;margin:0;padding:calc(4pt*var(--s)) 0 0;border-top:1px solid var(--line);font-size:calc(7.2pt*var(--s));line-height:1.35;columns:3;column-gap:calc(.2in*var(--s));list-style:none}
+.lfer li{break-inside:avoid}
+.lfer b{color:var(--hol);font-weight:700;display:inline-block;min-width:3.6em}
+
+/* Mensual */
+.mhead{display:flex;align-items:flex-end;justify-content:space-between;gap:calc(.2in*var(--s));margin-bottom:calc(.12in*var(--s))}
+.mhead .mt{font-size:calc(30pt*var(--s));font-weight:800;color:var(--accent);line-height:1}
+.mhead .mt span{font-weight:400;color:#4b5661;font-size:.6em;margin-left:.25em}
+.mhead .st{font-size:calc(10pt*var(--s));color:#4b5661;margin-top:3px}
+.mhead .minis{display:flex;gap:calc(.18in*var(--s));flex:none}
+.mhead .mini{width:calc(1.3in*var(--s));height:calc(1.22in*var(--s))}
+.semana{display:grid;grid-template-columns:repeat(7,1fr);background:var(--accent);color:#fff;font-weight:700;font-size:calc(9.5pt*var(--s));text-transform:uppercase;letter-spacing:.06em;border-radius:calc(3pt*var(--s)) calc(3pt*var(--s)) 0 0}
+.semana div{padding:calc(4pt*var(--s)) 0;text-align:center}
+.celdas{flex:1;display:grid;grid-template-columns:repeat(7,1fr);border-left:1px solid var(--line);border-top:0;min-height:0}
+.celda{border-right:1px solid var(--line);border-bottom:1px solid var(--line);padding:calc(3pt*var(--s)) calc(5pt*var(--s));display:flex;flex-direction:column;min-height:0;overflow:hidden}
+.celda .top{display:flex;justify-content:space-between;align-items:baseline;gap:4px}
+.celda .tb{font-size:calc(6.8pt*var(--s));font-weight:700;text-transform:uppercase;letter-spacing:.05em}
+.celda.t-D .tb{color:var(--tDt)}.celda.t-N .tb{color:var(--tNt)}.celda.t-X .tb{color:var(--tXt)}
+.celda .n{font-size:calc(15pt*var(--s));font-weight:700;line-height:1.1}
+.celda.dom .n{color:var(--hol)}
+.celda.fer{background:var(--hol-bg)}
+.celda.fer .n{color:var(--hol)}
+.celda .fn{font-size:calc(7pt*var(--s));color:var(--hol);font-weight:600;line-height:1.2;margin-top:1px}
+.celda.fuera{background:#f7f8f9}
+.celda.fuera .n{color:#c9cfd5;font-weight:400}
+.celda.fuera .fn{display:none}
+.celda.vacia .n{visibility:hidden}
+
+/* Cumpleaños */
+.cum-caja{flex:none;border:1px solid var(--cum-bd);background:var(--cum-bg);border-radius:calc(6pt*var(--s));padding:calc(6pt*var(--s)) calc(9pt*var(--s)) calc(7pt*var(--s));margin-bottom:calc(.14in*var(--s))}
+.cum-tit{display:flex;align-items:center;gap:calc(5pt*var(--s));font-weight:800;color:var(--cum);font-size:calc(12pt*var(--s));margin-bottom:calc(4pt*var(--s))}
+.cum-tit svg{width:calc(.24in*var(--s));height:calc(.24in*var(--s))}
+.cum-grid{display:grid;gap:calc(3pt*var(--s)) calc(10pt*var(--s));font-size:calc(7.6pt*var(--s));line-height:1.3;align-items:start}
+.cum-mes b{display:block;color:var(--accent);text-transform:uppercase;letter-spacing:.05em;font-size:.92em;border-bottom:1px solid var(--line);margin-bottom:1px}
+.cum-mes span{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.cum-mes span i{font-style:normal;font-weight:700;color:var(--cum);display:inline-block;min-width:1.5em}
+.cum-mes .vacio{color:#b3bcc5}
+.mgrid .d.cum i{box-shadow:inset 0 0 0 1.4px var(--cum)}
+.mgrid .d.cum.fer i{box-shadow:0 0 0 1.4px var(--cum)}
+.cum-celda{display:flex;align-items:center;gap:3px;font-size:calc(7.5pt*var(--s));font-weight:700;color:var(--cum);line-height:1.15;margin-top:2px}
+.cum-celda svg{width:calc(.2in*var(--s));height:calc(.2in*var(--s));flex:none}
+.zona-xlsx{border:1.5px dashed #b6c0ca;border-radius:8px;padding:10px;text-align:center;font-size:12.5px;color:#5d6873;margin:8px 0}
+.zona-xlsx.encima{border-color:var(--accent);background:color-mix(in srgb,var(--accent) 8%,#fff);color:var(--accent)}
+.zona-xlsx .btn-arch{display:inline-block;margin-top:6px;border:1px solid #c7cfd6;background:#f4f6f8;border-radius:6px;padding:5px 10px;cursor:pointer;color:#1d232a}
+.grupo.bloqueado{opacity:.45;pointer-events:none}
+.aviso-bloq{font-size:11.5px;background:#fff4e5;border-left:3px solid #e2620c;padding:6px 8px;border-radius:0 6px 6px 0;margin:4px 0 8px;color:#6b3a10}
+
+@media (max-width:800px){
+  .app{flex-direction:column}
+  .panel{width:auto;height:auto;position:static;border-right:0;border-bottom:1px solid #d5dbe1;padding:16px}
+  .preview{padding:16px}
+}
+/* Dentro del sitio (recuadro en /apps/calendario/): sin alto de pantalla fijo; el sitio ajusta el alto del recuadro */
+.en-sitio .app{min-height:0}
+.en-sitio .panel{height:auto;position:static;overflow:visible}
+
+@media print{
+  body{background:#fff}
+  .panel{display:none}
+  .app{display:block}
+  .preview{padding:0;overflow:visible}
+  .hojas{display:block;zoom:1!important}
+  /* La hoja se adapta al área imprimible: si el usuario cambia márgenes o activa encabezados, no se corta */
+  .page{box-shadow:none;break-after:page;page-break-after:always;margin:0;width:100vw;height:100vh;break-inside:avoid}
+  .page:last-child{break-after:auto;page-break-after:auto}
+}
+</style>
+</head>
+<body>
+<div class="app">
+  <aside class="panel">
+    <h1>Calendario imprimible</h1>
+    <p class="ayuda">Feriados nacionales de Chile, válidos para la Región de Atacama.</p>
+    <a class="btn-manual" href="manual/index.html" target="_blank" rel="noopener">📖 Manual de uso: cómo usar esta app</a>
+
+    <div class="grupo">
+      <label for="anio">Año</label>
+      <input type="number" id="anio" min="2022" max="2100" step="1">
+    </div>
+
+    <div class="grupo">
+      <span class="lbl">Tipo de calendario</span>
+      <div class="seg">
+        <label><input type="radio" name="vista" value="anual"><span>Anual</span></label>
+        <label><input type="radio" name="vista" value="mensual"><span>Mensual</span></label>
+      </div>
+      <div id="g-mes" style="margin-top:8px">
+        <select id="mes"></select>
+      </div>
+    </div>
+
+    <div class="grupo">
+      <span class="lbl">Papel</span>
+      <div class="seg">
+        <label><input type="radio" name="papel" value="carta"><span>Carta</span></label>
+        <label><input type="radio" name="papel" value="doble"><span>Doble carta</span></label>
+      </div>
+      <div class="seg" style="margin-top:8px">
+        <label><input type="radio" name="orient" value="v"><span>Vertical</span></label>
+        <label><input type="radio" name="orient" value="h"><span>Horizontal</span></label>
+      </div>
+    </div>
+
+    <div class="grupo">
+      <label for="titulo">Título</label>
+      <input type="text" id="titulo" placeholder="Calendario">
+      <label for="subtitulo" style="margin-top:8px;display:block;font-size:12px;font-weight:600;color:#45505b;text-transform:uppercase;letter-spacing:.04em">Subtítulo (opcional)</label>
+      <input type="text" id="subtitulo" placeholder="Ej.: nombre de la organización">
+    </div>
+
+    <div class="grupo">
+      <span class="lbl">Colores</span>
+      <div class="paletas" id="paletas"></div>
+    </div>
+
+    <div class="grupo">
+      <span class="lbl">Logo (esquina inferior derecha)</span>
+      <div class="seg">
+        <label><input type="radio" name="logo" value="ccmc"><span>CCMC</span></label>
+        <label><input type="radio" name="logo" value="lmc"><span>LMC</span></label>
+        <label><input type="radio" name="logo" value="no"><span>Sin logo</span></label>
+      </div>
+    </div>
+
+    <div class="grupo">
+      <span class="lbl">Turno</span>
+      <div class="seg">
+        <label><input type="radio" name="turno" value="no"><span>Sin turno</span></label>
+        <label class="corto"><input type="radio" name="turno" value="4x3"><span>4x3</span></label>
+        <label class="corto"><input type="radio" name="turno" value="4x4"><span>4x4</span></label>
+        <label class="ancho"><input type="radio" name="turno" value="otros"><span>Otros turnos</span></label>
+      </div>
+      <div id="g-otros" style="margin-top:8px">
+        <select id="otro-turno" aria-label="Otros turnos"></select>
+      </div>
+      <div id="g-turno-op">
+        <div class="seg" id="seg-sistema" style="margin-top:8px">
+          <label><input type="radio" name="sistema" value="diurno"><span>Diurno</span></label>
+          <label><input type="radio" name="sistema" value="dianoche"><span>Día y noche</span></label>
+        </div>
+        <div id="g-inicio">
+          <label for="inicio" style="display:block;font-size:13px;margin:10px 0 4px">Primer día de un turno de día</label>
+          <input type="date" id="inicio">
+        </div>
+        <p class="nota" id="nota-turno"></p>
+      </div>
+    </div>
+
+    <div class="grupo" id="g-cumple">
+      <span class="lbl">Cumpleaños</span>
+      <label class="chk"><input type="checkbox" id="cumple"> Agregar listado de cumpleaños</label>
+      <div id="g-cumple-op">
+        <button type="button" id="bajar-planilla" style="width:100%;margin-top:6px">Descargar planilla Excel</button>
+        <div class="zona-xlsx" id="zona-xlsx">Completa la planilla y <b>arrástrala aquí</b><br>
+          <label class="btn-arch">o elige el archivo<input type="file" id="xlsx" accept=".xlsx,.xls,.csv" hidden></label></div>
+        <textarea id="cumples" style="min-height:110px" placeholder="Uno por línea: día-mes y nombre, por ejemplo:&#10;08-01 Ana Pérez&#10;19-01 Jorge Rojas"></textarea>
+        <p class="nota" id="nota-cumple"></p>
+      </div>
+    </div>
+    <div class="aviso-bloq oculto" id="aviso-foto">En el calendario anual la foto decorativa está desactivada, porque el listado de cumpleaños ocupa ese espacio. En el mensual sí se puede usar.</div>
+
+    <div class="grupo" id="g-foto">
+      <span class="lbl">Foto decorativa</span>
+      <input type="file" id="foto" accept="image/*">
+      <div class="fila" style="margin-top:6px"><button type="button" id="quitar-foto">Quitar foto</button></div>
+      <div class="rango"><span id="lbl-tam">Alto</span><input type="range" id="foto-tam" min="10" max="60"><span id="v-tam"></span></div>
+      <div class="rango"><span>Acercar</span><input type="range" id="foto-zoom" min="100" max="300"></div>
+      <div class="rango"><span>Mover ↔</span><input type="range" id="foto-x" min="0" max="100"></div>
+      <div class="rango"><span>Mover ↕</span><input type="range" id="foto-y" min="0" max="100"></div>
+      <p class="nota">También puedes arrastrar la foto con el mouse en la vista previa. Para moverla hacia los lados y hacia arriba o abajo a la vez, primero acércala.</p>
+      <p class="nota">La foto no sale de tu computador: solo se usa para mostrar e imprimir.</p>
+    </div>
+
+    <div class="grupo">
+      <span class="lbl">Opciones</span>
+      <label class="chk"><input type="checkbox" id="lunes"> La semana empieza el lunes</label>
+      <label class="chk" id="c-lista"><input type="checkbox" id="lista"> Lista de feriados al pie (anual)</label>
+      <label class="chk" id="c-fuera"><input type="checkbox" id="fuera"> Días del mes anterior y siguiente</label>
+      <label class="chk" id="c-minis"><input type="checkbox" id="minis"> Mes anterior y siguiente en miniatura</label>
+    </div>
+
+    <div class="grupo">
+      <label for="extra">Feriados adicionales</label>
+      <textarea id="extra" placeholder="Uno por línea, por ejemplo:&#10;2027-11-21 Elecciones&#10;15-08-2027 Aniversario"></textarea>
+      <p class="nota">Útil para elecciones u otros feriados que se decretan cada año. Formato AAAA-MM-DD o DD-MM-AAAA y el nombre.</p>
+    </div>
+
+    <div class="grupo">
+      <span class="lbl" id="lbl-lista">Feriados del año</span>
+      <ul class="lista-fer" id="lista-fer"></ul>
+    </div>
+
+    <div class="grupo">
+      <button type="button" class="primario" id="descargar">Descargar PDF</button>
+      <p class="nota" id="estado-pdf">Recomendado: el PDF sale exacto, en el tamaño elegido y sin textos del navegador. Después se imprime desde cualquier lector de PDF a tamaño real (100&nbsp;%).</p>
+      <button type="button" id="imprimir" style="width:100%;margin-top:10px">Imprimir directo</button>
+      <p class="nota">Si imprimes directo, en el cuadro de impresión:<br>
+        • Papel: <b>Carta</b> o <b>Tabloide / Doble carta (11×17&nbsp;in)</b>, el mismo que elegiste aquí.<br>
+        • Márgenes: <b>Predeterminado</b> o <b>Ninguno</b>.<br>
+        • Desmarca <b>Encabezado y pie de página</b> (ahí salen la fecha y la ruta del archivo).<br>
+        • Marca <b>Gráficos de fondo</b>.</p>
+    </div>
+
+    <footer class="creditos">
+      <div class="logos-sind">
+        <img id="cred-ccmc" alt="Logo sindicato CCMC">
+        <img id="cred-lmc" alt="Logo sindicato LMC">
+      </div>
+      <p>Esta app es de <a href="https://www.supervisorescandelarialmc.cl" target="_blank" rel="noopener">www.supervisorescandelarialmc.cl</a><br>
+        y fue desarrollada por Manuel Ávalos C.</p>
+    </footer>
+  </aside>
+
+  <main class="preview" id="preview">
+    <div class="hojas" id="hojas"></div>
+  </main>
+</div>
+
+<script src="logos.js"></script>
+<script src="lib/html-to-image.js"></script>
+<script src="lib/jspdf.umd.min.js"></script>
+<script src="lib/xlsx.mini.min.js"></script>
+<script>
+"use strict";
+const MESES = ['Enero','Febrero','Marzo','Abril','Mayo','Junio','Julio','Agosto','Septiembre','Octubre','Noviembre','Diciembre'];
+const MES_C = ['ene','feb','mar','abr','may','jun','jul','ago','sep','oct','nov','dic'];
+const DIAS_INI = ['D','L','M','X','J','V','S'];
+const DIAS_NOM = ['Domingo','Lunes','Martes','Miércoles','Jueves','Viernes','Sábado'];
+const $ = id => document.getElementById(id);
+
+const hoy = new Date();
+const S = {
+  anio: hoy.getFullYear() + (hoy.getMonth() >= 9 ? 1 : 0),
+  vista: 'anual', mes: '0', papel: 'carta', orient: 'v',
+  titulo: 'Calendario', subtitulo: '', paleta: 0, logo: 'ccmc',
+  turno: 'no', sistema: 'dianoche', inicio: '',
+  fotoTam: 30, fotoX: 50, fotoY: 50, fotoZoom: 100, lunes: true, lista: true, fuera: true, minis: true, extra: '',
+  cumple: false, cumples: ''
+};
+const CLAVE_AJUSTES = 'calendario-ajustes-v2';
+try { Object.assign(S, JSON.parse(localStorage.getItem(CLAVE_AJUSTES) || '{}')); } catch (e) {}
+const WEB = 'www.supervisorescandelarialmc.cl';
+// D = turno de día, N = turno de noche, X = descanso. El ciclo parte el primer día de un turno de día.
+const PATRONES = {
+  '4x3': { diurno: 'DDDDXXX' },                         // el 4x3 es solo diurno, fijo de lunes a jueves
+  '4x4': { diurno: 'DDDDXXXX', dianoche: 'DDDDXXXXNNNNXXXX' }
+};
+// Otros turnos «NxM»: N días de trabajo y M de descanso. En día y noche, un ciclo de día y el siguiente de noche.
+const OTROS = ['7x7', '10x10', '14x14', '8x6', '10x5'];
+for (const t of OTROS) {
+  const [n, m] = t.split('x').map(Number), D = 'D'.repeat(n), N = 'N'.repeat(n), X = 'X'.repeat(m);
+  PATRONES[t] = { diurno: D + X, dianoche: D + X + N + X };
+}
+if (S.turno !== 'no' && !PATRONES[S.turno]) S.turno = 'no';
+if (!OTROS.includes(S.otro)) S.otro = OTROS.includes(S.turno) ? S.turno : '7x7';
+const NOMBRE_T = { D: 'Día', N: 'Noche', X: 'Descanso' };
+const sistemaEf = () => S.turno === '4x3' ? 'diurno' : S.sistema;
+if (!(+S.mes >= 0 && +S.mes <= 11)) S.mes = '0';
+const PALETAS = [
+  { nombre: 'Azul y rojo',       principal: '#1f5f8b', feriado: '#c62828' },
+  { nombre: 'Morado y rosado',   principal: '#5e2a84', feriado: '#d81b72' },
+  { nombre: 'Cobre y turquesa',  principal: '#8a4a1c', feriado: '#00838f' },
+  { nombre: 'Verde y naranja',   principal: '#2e6b3a', feriado: '#e2620c' }
+];
+if (!PALETAS[S.paleta]) S.paleta = 0;
+// Color de los cumpleaños según la paleta: texto y círculos, fondo del cuadro, borde
+const COL_CUM = [
+  ['#0277bd', '#e1f5fe', '#81d4fa'],   // Azul y rojo      -> celeste
+  ['#ad1457', '#fce4ec', '#f48fb1'],   // Morado y rosado  -> rosado
+  ['#2e7d32', '#e8f5e9', '#a5d6a7'],   // Cobre y turquesa -> verde claro
+  ['#5e35b1', '#ede7f6', '#b39ddb']    // Verde y naranja  -> lavanda
+];
+const guardar = () => { try { localStorage.setItem(CLAVE_AJUSTES, JSON.stringify(S)); } catch (e) {} };
+
+let fotoGeneral = null;          // URL local de la foto general
+
+/* ================= Fechas y feriados ================= */
+const D = (y, m, d) => new Date(Date.UTC(y, m, d));            // m: 0 = enero
+const clave = dt => dt.toISOString().slice(0, 10);
+const sumar = (dt, n) => new Date(dt.getTime() + n * 864e5);
+
+function pascua(y) {                                            // algoritmo gregoriano anónimo
+  const a = y % 19, b = Math.floor(y / 100), c = y % 100, d = Math.floor(b / 4), e = b % 4,
+        f = Math.floor((b + 8) / 25), g = Math.floor((b - f + 1) / 3),
+        h = (19 * a + b - d - g + 15) % 30, i = Math.floor(c / 4), k = c % 4,
+        l = (32 + 2 * e + 2 * i - h - k) % 7, m = Math.floor((a + 11 * h + 22 * l) / 451),
+        mes = Math.floor((h + l - 7 * m + 114) / 31), dia = ((h + l - 7 * m + 114) % 31) + 1;
+  return D(y, mes - 1, dia);
+}
+
+// Solsticio de invierno austral (Meeus, cap. 27), convertido a hora de Chile continental (UTC-4 en invierno).
+const TERMINOS = [[485,324.96,1934.136],[203,337.23,32964.467],[199,342.08,20.186],[182,27.85,445267.112],
+  [156,73.14,45036.886],[136,171.52,22518.443],[77,222.54,65928.934],[74,296.72,3034.906],[70,243.58,9037.513],
+  [58,119.81,33718.147],[52,297.17,150.678],[50,21.02,2281.226],[45,247.54,29929.562],[44,325.15,31555.956],
+  [29,60.93,4443.417],[18,155.12,67555.328],[17,288.79,4562.452],[16,198.04,62894.029],[14,199.76,31436.921],
+  [12,95.39,14577.848],[12,287.11,31931.756],[12,320.81,34777.259],[9,227.73,1222.114],[8,15.45,16859.074]];
+function solsticio(y) {
+  const Y = (y - 2000) / 1000, r = Math.PI / 180;
+  const jde0 = 2451716.56767 + 365241.62603 * Y + 0.00325 * Y * Y + 0.00888 * Y ** 3 - 0.00030 * Y ** 4;
+  const T = (jde0 - 2451545) / 36525, W = (35999.373 * T - 2.47) * r;
+  const dl = 1 + 0.0334 * Math.cos(W) + 0.0007 * Math.cos(2 * W);
+  let s = 0; for (const [A, B, C] of TERMINOS) s += A * Math.cos((B + C * T) * r);
+  const jde = jde0 + 0.00001 * s / dl;
+  const ms = (jde - 2440587.5) * 864e5 - 69e3 - 4 * 36e5;
+  const dt = new Date(ms);
+  return D(dt.getUTCFullYear(), dt.getUTCMonth(), dt.getUTCDate());
+}
+
+// Ley 19.668: si cae martes, miércoles o jueves pasa al lunes anterior; si cae viernes, al lunes siguiente.
+function trasladar(dt) {
+  const w = dt.getUTCDay();
+  if (w >= 2 && w <= 4) return sumar(dt, -(w - 1));
+  if (w === 5) return sumar(dt, 3);
+  return dt;
+}
+
+function feriados(y) {
+  const m = new Map();
+  const add = (dt, n) => { if (dt.getUTCFullYear() !== y) return; const k = clave(dt); if (!m.has(k)) m.set(k, []); m.get(k).push(n); };
+  add(D(y,0,1), 'Año Nuevo');
+  if (D(y,0,2).getUTCDay() === 1) add(D(y,0,2), 'Feriado de Año Nuevo');            // Ley 20.983
+  const p = pascua(y);
+  add(sumar(p,-2), 'Viernes Santo');
+  add(sumar(p,-1), 'Sábado Santo');
+  add(p, 'Domingo de Resurrección');
+  add(D(y,4,1), 'Día del Trabajo');
+  add(D(y,4,21), 'Día de las Glorias Navales');
+  add(solsticio(y), 'Día Nacional de los Pueblos Indígenas');                        // Ley 21.357
+  add(trasladar(D(y,5,29)), 'San Pedro y San Pablo');
+  add(D(y,6,16), 'Virgen del Carmen');
+  add(D(y,7,15), 'Asunción de la Virgen');
+  if (D(y,8,17).getUTCDay() === 1) add(D(y,8,17), 'Feriado de Fiestas Patrias');     // Ley 20.215
+  add(D(y,8,18), 'Fiestas Patrias');
+  add(D(y,8,19), 'Día de las Glorias del Ejército');
+  if (D(y,8,20).getUTCDay() === 5) add(D(y,8,20), 'Feriado de Fiestas Patrias');     // Ley 20.215
+  add(trasladar(D(y,9,12)), 'Encuentro de Dos Mundos');
+  let ev = D(y,9,31); const w = ev.getUTCDay();                                       // Ley 20.299
+  if (w === 2) ev = D(y,9,27); else if (w === 3) ev = D(y,10,2);
+  add(ev, 'Día de las Iglesias Evangélicas y Protestantes');
+  add(D(y,10,1), 'Día de Todos los Santos');
+  add(D(y,11,8), 'Inmaculada Concepción');
+  add(D(y,11,25), 'Navidad');
+  for (const linea of (S.extra || '').split(/\r?\n/)) {
+    let t = linea.trim(), mt;
+    if ((mt = t.match(/^(\d{4})-(\d{1,2})-(\d{1,2})\s+(.+)$/))) add(D(+mt[1], +mt[2] - 1, +mt[3]), mt[4].trim());
+    else if ((mt = t.match(/^(\d{1,2})[-/](\d{1,2})[-/](\d{4})\s+(.+)$/))) add(D(+mt[3], +mt[2] - 1, +mt[1]), mt[4].trim());
+  }
+  return m;
+}
+
+/* ================= Cumpleaños ================= */
+const DIAS_MES = [31,29,31,30,31,30,31,31,30,31,30,31];
+// Cada línea: «DD-MM Nombre» (también DD/MM o DD.MM). Devuelve [{d, m, n}] ordenado por fecha.
+function cumplesLista() {
+  const out = [];
+  for (const linea of (S.cumples || '').split(/\r?\n/)) {
+    const mt = linea.trim().match(/^(\d{1,2})\s*[-/.]\s*(\d{1,2})\s+(.+)$/);
+    if (!mt) continue;
+    const d = +mt[1], m = +mt[2] - 1;
+    if (m < 0 || m > 11 || d < 1 || d > DIAS_MES[m]) continue;
+    out.push({ d, m, n: mt[3].trim() });
+  }
+  return out.sort((a, b) => a.m - b.m || a.d - b.d || a.n.localeCompare(b.n, 'es'));
+}
+let cumplesMapa = new Map();         // 'AAAA-MM-DD' -> [nombres]
+function prepararCumples() {
+  cumplesMapa = new Map();
+  if (!S.cumple) return;
+  for (const c of cumplesLista()) {
+    for (const y of [S.anio - 1, S.anio, S.anio + 1]) {      // también los meses vecinos de las miniaturas
+      let d = c.d;
+      if (c.m === 1 && d === 29 && D(y, 1, 29).getUTCMonth() !== 1) d = 28;   // 29-feb en año no bisiesto
+      const k = clave(D(y, c.m, d));
+      if (!cumplesMapa.has(k)) cumplesMapa.set(k, []);
+      cumplesMapa.get(k).push(c.n);
+    }
+  }
+}
+const TORTA = '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="12" width="18" height="9" rx="1.5" style="fill:var(--cum-bd);stroke:var(--cum)" stroke-width="1.2"/><path d="M3 15 Q6 17 9 15 T15 15 T21 15" fill="none" style="stroke:var(--cum)" stroke-width="1.2"/><rect x="7" y="7" width="2" height="5" fill="#64b5f6"/><rect x="11" y="7" width="2" height="5" fill="#ffd54f"/><rect x="15" y="7" width="2" height="5" fill="#81c784"/><path d="M8 3 Q9 5 8 6 Q7 5 8 3 M12 3 Q13 5 12 6 Q11 5 12 3 M16 3 Q17 5 16 6 Q15 5 16 3" fill="#ff9800"/></svg>';
+function cajaCumples(cols) {         // anual: listado por mes en el espacio de la foto
+  const ls = cumplesLista();
+  if (!ls.length) return '';
+  let g = '';
+  for (let m = 0; m < 12; m++) {
+    const del = ls.filter(c => c.m === m);
+    g += `<div class="cum-mes"><b>${MESES[m]}</b>${del.length ? del.map(c => `<span><i>${c.d}</i> ${esc(c.n)}</span>`).join('') : '<span class="vacio">—</span>'}</div>`;
+  }
+  return `<div class="cum-caja"><div class="cum-tit">${TORTA}Cumpleaños</div><div class="cum-grid" style="grid-template-columns:repeat(${cols},minmax(0,1fr))">${g}</div></div>`;
+}
+
+/* ================= Planilla Excel de cumpleaños (todo en el navegador) ================= */
+const sinTildes = v => String(v ?? '').trim().toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '');
+const NOMBRES_MES = MESES.map(sinTildes);
+function mesDe(v) {                  // 1–12, «enero», «ene», «Septiembre», «set»
+  if (typeof v === 'number') return v >= 1 && v <= 12 && v % 1 === 0 ? v : 0;
+  const t = sinTildes(v).replace(/\.$/, '');
+  if (/^\d{1,2}$/.test(t)) return mesDe(+t);
+  if (t === 'set') return 9;
+  if (t.length < 3) return 0;
+  return NOMBRES_MES.findIndex(n => n.startsWith(t)) + 1;
+}
+function bajarPlanilla() {
+  if (!window.XLSX) { alert('No se pudo cargar la herramienta de Excel.'); return; }
+  const hoja = XLSX.utils.aoa_to_sheet([['Nombre', 'Apellido', 'Día', 'Mes'], ['Ana', 'Pérez', 8, 1], ['Jorge', 'Rojas', 19, 1]]);
+  hoja['!cols'] = [{ wch: 18 }, { wch: 18 }, { wch: 6 }, { wch: 12 }];
+  const ayuda = XLSX.utils.aoa_to_sheet([
+    ['Cómo completar la planilla de cumpleaños'], [''],
+    ['1. Escribe una persona por fila en la hoja «Cumpleaños», desde la fila 2. Puedes borrar los ejemplos.'],
+    ['2. Día: número del 1 al 31.'],
+    ['3. Mes: número del 1 al 12 o el nombre del mes (enero, febrero...).'],
+    ['4. Guarda el archivo y arrástralo al panel del calendario, en «Cumpleaños».'], [''],
+    ['La planilla no se sube a internet: el calendario la lee en tu computador.'],
+    ['Calendario imprimible · www.supervisorescandelarialmc.cl']
+  ]);
+  ayuda['!cols'] = [{ wch: 95 }];
+  const libro = XLSX.utils.book_new();
+  XLSX.utils.book_append_sheet(libro, hoja, 'Cumpleaños');
+  XLSX.utils.book_append_sheet(libro, ayuda, 'Instrucciones');
+  libro.Props = { Title: 'Planilla de cumpleaños', Author: 'www.supervisorescandelarialmc.cl', Company: 'www.supervisorescandelarialmc.cl' };
+  XLSX.writeFile(libro, 'planilla-cumpleanos.xlsx');
+}
+let avisoPlanilla = '';
+async function leerPlanilla(archivo) {
+  if (!archivo) return;
+  if (!window.XLSX) { alert('No se pudo cargar la herramienta de Excel.'); return; }
+  if (archivo.size > 5e6) { alert('El archivo es demasiado grande para una planilla de cumpleaños.'); return; }
+  let filas;
+  try {
+    const libro = XLSX.read(await archivo.arrayBuffer(), { type: 'array' });
+    const nombreHoja = libro.SheetNames.find(n => /cumple/i.test(n)) || libro.SheetNames[0];
+    filas = XLSX.utils.sheet_to_json(libro.Sheets[nombreHoja], { header: 1, raw: true, defval: '' });
+  } catch (e) { alert('No se pudo leer el archivo. Usa la planilla descargada desde aquí, en formato Excel (.xlsx).'); return; }
+  // Busca la fila de encabezados (Nombre, Apellido, Día, Mes); si no la hay, asume ese orden
+  let ini = 0, col = { nombre: 0, apellido: 1, dia: 2, mes: 3 };
+  const iEnc = filas.findIndex(f => f.some(c => sinTildes(c) === 'nombre'));
+  if (iEnc >= 0) {
+    const f = filas[iEnc].map(sinTildes), pos = k => f.indexOf(k);
+    col = { nombre: pos('nombre'), apellido: pos('apellido'), dia: pos('dia'), mes: pos('mes') };
+    ini = iEnc + 1;
+  }
+  if (col.nombre < 0 || col.dia < 0 || col.mes < 0) { alert('La planilla debe tener las columnas Nombre, Apellido, Día y Mes.'); return; }
+  const lineas = [], malas = [];
+  for (let i = ini; i < filas.length; i++) {
+    const f = filas[i];
+    const nombre = `${f[col.nombre] ?? ''} ${col.apellido >= 0 ? f[col.apellido] ?? '' : ''}`.replace(/\s+/g, ' ').trim();
+    if (!nombre && f[col.dia] === '' && f[col.mes] === '') continue;          // fila vacía
+    const d = Number(f[col.dia]), m = mesDe(f[col.mes]);
+    if (!nombre || !Number.isInteger(d) || !m || d < 1 || d > DIAS_MES[m - 1]) { malas.push(i + 1); continue; }
+    lineas.push(`${String(d).padStart(2, '0')}-${String(m).padStart(2, '0')} ${nombre}`);
+  }
+  if (!lineas.length) { alert('No se encontraron cumpleaños válidos en la planilla.' + (malas.length ? ` Revisa las filas ${malas.slice(0, 10).join(', ')}.` : '')); return; }
+  const actuales = cumplesLista().length;
+  if (actuales && !confirm(`Ya hay ${actuales} cumpleaños escritos. ¿Reemplazarlos por los ${lineas.length} de la planilla?`)) return;
+  S.cumples = lineas.join('\n'); S.cumple = true;
+  $('cumples').value = S.cumples; $('cumple').checked = true;
+  avisoPlanilla = `Se cargaron ${lineas.length} cumpleaños desde «${archivo.name}».` +
+    (malas.length ? ` Se omitieron las filas ${malas.slice(0, 12).join(', ')}${malas.length > 12 ? '…' : ''} por datos incompletos o fechas no válidas.` : '');
+  render();
+}
+
+/* ================= Construcción de páginas ================= */
+const esc = s => String(s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+
+function celdasMes(y, m, filasFijas) {
+  const ini = D(y, m, 1).getUTCDay();
+  const off = S.lunes ? (ini + 6) % 7 : ini;
+  const dim = D(y, m + 1, 0).getUTCDate();
+  const filas = filasFijas || Math.ceil((off + dim) / 7);
+  const out = [];
+  for (let i = 0; i < filas * 7; i++) {
+    const dt = sumar(D(y, m, 1), i - off);
+    out.push({ dt, dentro: dt.getUTCMonth() === m });
+  }
+  return { out, filas };
+}
+const encabezadoDias = () => (S.lunes ? [1,2,3,4,5,6,0] : [0,1,2,3,4,5,6]);
+
+function mini(y, m, fer) {
+  const yy = D(y, m, 1).getUTCFullYear(), mm = D(y, m, 1).getUTCMonth();
+  const { out } = celdasMes(yy, mm, 6);
+  let h = `<div class="mini"><div class="mini-in"><div class="mn">${MESES[mm]}${yy !== S.anio ? ' ' + yy : ''}</div><div class="mgrid">`;
+  for (const w of encabezadoDias()) h += `<span class="h">${DIAS_INI[w]}</span>`;
+  for (const c of out) {
+    if (!c.dentro) { h += `<span class="d fuera"><i></i></span>`; continue; }
+    const f = fer.get(clave(c.dt));
+    const t = turnoDe(c.dt);
+    const cu = cumplesMapa.get(clave(c.dt));
+    const cls = (f ? 'fer' : (c.dt.getUTCDay() === 0 ? 'dom' : '')) + (t ? ' t-' + t : '') + (cu ? ' cum' : '');
+    const tit = [...(f || []), ...(cu || []).map(n => 'Cumpleaños: ' + n)];
+    h += `<span class="d ${cls}"${tit.length ? ` title="${esc(tit.join(' · '))}"` : ''}><i>${c.dt.getUTCDate()}</i></span>`;
+  }
+  return h + '</div></div></div>';
+}
+
+const estiloFoto = () => `object-position:${S.fotoX}% ${S.fotoY}%;transform:scale(${S.fotoZoom / 100});transform-origin:${S.fotoX}% ${S.fotoY}%`;
+function fotoHTML(url) {
+  if (!url) return '';
+  const lado = S.orient === 'h' && S.vista === 'mensual';
+  const dim = lado ? `width:${S.fotoTam}%` : `height:${S.fotoTam}%`;
+  return `<div class="foto" style="${dim}"><img src="${url}" alt="" draggable="false" style="${estiloFoto()}"></div>`;
+}
+const logoHTML = () => LOGOS[S.logo] ? `<img class="logo" src="${LOGOS[S.logo]}" alt="Logo ${S.logo.toUpperCase()}">` : '';
+
+function turnoDe(dt) {               // devuelve 'D', 'N', 'X' o null
+  if (S.turno === '4x3') return 'DDDDXXX'[(dt.getUTCDay() + 6) % 7];   // lunes a jueves turno, viernes a domingo descanso
+  if (S.turno === 'no' || !S.inicio || !PATRONES[S.turno]) return null;
+  const p = PATRONES[S.turno][sistemaEf()];
+  const n = Math.round((dt - new Date(S.inicio + 'T00:00:00Z')) / 864e5);
+  return p[((n % p.length) + p.length) % p.length];
+}
+function leyendaHTML() {
+  if (S.turno === 'no' || (S.turno !== '4x3' && !S.inicio)) return '';
+  const tipos = sistemaEf() === 'dianoche' ? ['D','N','X'] : ['D','X'];
+  return `<div class="leyenda"><b>Turno ${S.turno}${sistemaEf() === 'dianoche' ? ' día y noche' : ' diurno'}</b>` +
+    tipos.map(t => `<span><i class="t-${t}"></i>${NOMBRE_T[t]}</span>`).join('') + '</div>';
+}
+// Pie de página: lista de feriados (anual), leyenda de turno, sitio web y logo
+function pieHTML(lista, mensual) {   // en el anual la leyenda va junto al título
+  const info = (mensual ? leyendaHTML() : '') + `<div class="web">${WEB}</div>`;
+  const logo = logoHTML();
+  if (!lista && !info && !logo) return '';
+  return `<div class="pie${mensual ? ' mens' : ''}">${lista}<div class="info">${info}</div>${logo}</div>`;
+}
+
+function paginaAnual(fer) {
+  const cols = S.orient === 'v' ? 3 : 4;
+  const arriba = S.cumple ? cajaCumples(S.orient === 'v' ? 4 : 6) : fotoHTML(fotoGeneral);   // con cumpleaños, la lista ocupa el lugar de la foto
+  let h = `<div class="page">${arriba}<div class="cuerpo">`;
+  const der = (S.subtitulo ? `<div>${esc(S.subtitulo)}</div>` : '') + leyendaHTML();
+  h += `<div class="titulo"><div class="t">${esc(S.titulo || '')} ${S.anio}</div>${der ? `<div class="st">${der}</div>` : ''}</div>`;
+  h += `<div class="ygrid" style="grid-template-columns:repeat(${cols},minmax(0,1fr));grid-template-rows:repeat(${12 / cols},minmax(0,1fr))">`;
+  for (let m = 0; m < 12; m++) h += mini(S.anio, m, fer);
+  h += '</div>';
+  let lista = '';
+  if (S.lista) {
+    lista = `<ul class="lfer" style="columns:${cols}">`;
+    for (const [k, ns] of [...fer.entries()].sort()) {
+      const [, mm, dd] = k.split('-');
+      lista += `<li><b>${+dd} ${MES_C[+mm - 1]}</b> ${esc(ns.join(' · '))}</li>`;
+    }
+    lista += '</ul>';
+  }
+  h += pieHTML(lista, false);
+  return h + '</div></div>';
+}
+
+function paginaMensual(m, fer) {
+  const url = fotoGeneral;
+  const lado = S.orient === 'h' && url;
+  let h = `<div class="page${lado ? ' lado' : ''}">${fotoHTML(url)}<div class="cuerpo">`;
+  h += `<div class="mhead"><div><div class="mt">${MESES[m]}<span>${S.anio}</span></div>${S.subtitulo ? `<div class="st">${esc(S.subtitulo)}</div>` : ''}</div>`;
+  if (S.minis) h += `<div class="minis">${mini(S.anio, m - 1, feriadosDe(S.anio, m - 1))}${mini(S.anio, m + 1, feriadosDe(S.anio, m + 1))}</div>`;
+  h += '</div><div class="semana">';
+  for (const w of encabezadoDias()) h += `<div>${DIAS_NOM[w]}</div>`;
+  const { out, filas } = celdasMes(S.anio, m);
+  h += `</div><div class="celdas" style="grid-template-rows:repeat(${filas},1fr)">`;
+  for (const c of out) {
+    const f = c.dentro ? fer.get(clave(c.dt)) : null;
+    let cls = 'celda';
+    if (!c.dentro) cls += S.fuera ? ' fuera' : ' fuera vacia';
+    else if (f) cls += ' fer';
+    else if (c.dt.getUTCDay() === 0) cls += ' dom';
+    const t = c.dentro ? turnoDe(c.dt) : null;
+    if (t) cls += ' t-' + t;
+    const cu = c.dentro ? cumplesMapa.get(clave(c.dt)) : null;
+    h += `<div class="${cls}"><div class="top"><span class="n">${c.dt.getUTCDate()}</span>${t ? `<span class="tb">${NOMBRE_T[t]}</span>` : ''}</div>${f ? f.map(n => `<span class="fn">${esc(n)}</span>`).join('') : ''}` +
+      `${cu ? cu.map(n => `<div class="cum-celda">${TORTA}<span>${esc(n)}</span></div>`).join('') : ''}</div>`;
+  }
+  h += '</div>';
+  h += pieHTML('', true);
+  return h + '</div></div>';
+}
+
+const cacheFer = {};
+function feriadosDe(y, m) {                     // admite m fuera de 0–11 (mes anterior/siguiente)
+  const yy = D(y, m, 1).getUTCFullYear();
+  return cacheFer[yy] || (cacheFer[yy] = feriados(yy));
+}
+
+/* ================= Render ================= */
+function dims() {
+  let w = S.papel === 'carta' ? 8.5 : 11, h = S.papel === 'carta' ? 11 : 17;
+  if (S.orient === 'h') [w, h] = [h, w];
+  return { w, h, s: Math.min(w, h) / 8.5 };
+}
+
+function render() {
+  for (const k in cacheFer) delete cacheFer[k];
+  const { w, h, s } = dims();
+  const root = document.documentElement.style;
+  root.setProperty('--accent', PALETAS[S.paleta].principal);
+  root.setProperty('--hol', PALETAS[S.paleta].feriado);
+  const [cc, cbg, cbd] = COL_CUM[S.paleta];
+  root.setProperty('--cum', cc); root.setProperty('--cum-bg', cbg); root.setProperty('--cum-bd', cbd);
+  prepararCumples();
+  root.setProperty('--pw', w + 'in'); root.setProperty('--ph', h + 'in');
+  root.setProperty('--s', s); root.setProperty('--pad', (0.4 * s).toFixed(3) + 'in');
+  $('estilo-pagina').textContent = `@page{size:${w}in ${h}in;margin:0}`;
+
+  const fer = feriadosDe(S.anio, 0);
+  let html = '';
+  if (S.vista === 'anual') html = paginaAnual(fer);
+  else {
+    html = paginaMensual(+S.mes, fer);
+  }
+  $('hojas').innerHTML = html;
+
+  // lista lateral
+  $('lbl-lista').textContent = `Feriados ${S.anio} (${fer.size})`;
+  $('lista-fer').innerHTML = [...fer.entries()].sort().map(([k, ns]) => {
+    const dt = new Date(k + 'T00:00:00Z');
+    return `<li><b>${DIAS_NOM[dt.getUTCDay()].slice(0,3)} ${dt.getUTCDate()} ${MES_C[dt.getUTCMonth()]}</b><span>${esc(ns.join(' · '))}</span></li>`;
+  }).join('');
+
+  // controles que dependen de la vista
+  $('g-turno-op').classList.toggle('oculto', S.turno === 'no');
+  $('g-otros').classList.toggle('oculto', !OTROS.includes(S.turno));
+  $('seg-sistema').classList.toggle('oculto', S.turno === '4x3');
+  $('g-inicio').classList.toggle('oculto', S.turno === '4x3');
+  if (S.turno !== 'no') {
+    const p = PATRONES[S.turno][sistemaEf()];
+    $('nota-turno').textContent = S.turno === '4x3'
+      ? 'Turno de lunes a jueves y descanso de viernes a domingo, todas las semanas.'
+      : `Ciclo de ${p.length} días: ` +
+        p.match(/(.)\1*/g).map(b => `${b.length} de ${NOMBRE_T[b[0]].toLowerCase()}`).join(', ') +
+        '. Se repite en todo el calendario, hacia adelante y hacia atrás.';
+  }
+  const mensual = S.vista === 'mensual';
+  $('g-mes').classList.toggle('oculto', !mensual);
+  $('c-lista').classList.toggle('oculto', mensual);
+  $('c-fuera').classList.toggle('oculto', !mensual);
+  $('c-minis').classList.toggle('oculto', !mensual);
+  $('lbl-tam').textContent = (mensual && S.orient === 'h') ? 'Ancho' : 'Alto';
+  $('v-tam').textContent = S.fotoTam + ' %';
+  const bloqueaFoto = S.cumple && !mensual;
+  $('g-foto').classList.toggle('bloqueado', bloqueaFoto);
+  $('aviso-foto').classList.toggle('oculto', !bloqueaFoto);
+  $('g-cumple-op').classList.toggle('oculto', !S.cumple);
+  const nc = cumplesLista().length;
+  $('nota-cumple').textContent = (avisoPlanilla ? avisoPlanilla + ' ' : '') +
+    (nc ? `${nc} cumpleaños en el calendario.` : 'Descarga la planilla, complétala y arrástrala aquí, o escribe uno por línea: día-mes y nombre.') +
+    ' La lista se guarda solo en este navegador.';
+  ajustarZoom();
+  guardar();
+}
+
+function aplicarFoto() {            // mueve la foto sin redibujar todo
+  document.querySelectorAll('.foto img').forEach(img => img.setAttribute('style', estiloFoto()));
+  $('foto-x').value = S.fotoX; $('foto-y').value = S.fotoY; $('foto-zoom').value = S.fotoZoom;
+  guardar();
+}
+
+function ajustarZoom() {
+  const { w } = dims();
+  const disp = $('preview').clientWidth - 48;
+  $('hojas').style.zoom = Math.min(1, disp / (w * 96)).toFixed(3);
+}
+
+/* ================= PDF (se genera en el navegador, sin servidor) ================= */
+async function descargarPDF() {
+  const btn = $('descargar'), estado = $('estado-pdf'), textoEstado = estado.innerHTML;
+  if (!window.htmlToImage || !window.jspdf) { alert('No se pudieron cargar las herramientas para crear el PDF. Usa «Imprimir directo».'); return; }
+  btn.disabled = true; btn.textContent = 'Generando PDF…';
+  try {
+    const { w, h } = dims();
+    const pdf = new window.jspdf.jsPDF({ orientation: w > h ? 'landscape' : 'portrait', unit: 'in', format: [w, h], compress: true });
+    pdf.setProperties({
+      title: S.vista === 'anual' ? `Calendario ${S.anio}` : `Calendario ${MESES[+S.mes]} ${S.anio}`,
+      subject: 'Calendario imprimible con feriados de Chile (Región de Atacama) · www.supervisorescandelarialmc.cl',
+      author: 'www.supervisorescandelarialmc.cl',
+      keywords: 'calendario, feriados, Atacama, turnos, www.supervisorescandelarialmc.cl',
+      creator: 'Calendario imprimible de www.supervisorescandelarialmc.cl · desarrollado por Manuel Ávalos C.'
+    });
+    const hojas = [...document.querySelectorAll('#hojas .page')];
+    const zoomPrev = $('hojas').style.zoom;
+    $('hojas').style.zoom = 1;                       // capturar a tamaño real
+    const escala = S.papel === 'carta' ? 3 : 2.2;    // ~300 ppp en carta, ~210 ppp en doble carta
+    for (let i = 0; i < hojas.length; i++) {
+      const canvas = await window.htmlToImage.toCanvas(hojas[i], { pixelRatio: escala, backgroundColor: '#ffffff', style: { boxShadow: 'none' } });
+      if (i > 0) pdf.addPage([w, h], w > h ? 'landscape' : 'portrait');
+      pdf.addImage(canvas.toDataURL('image/jpeg', 0.92), 'JPEG', 0, 0, w, h, undefined, 'FAST');
+    }
+    $('hojas').style.zoom = zoomPrev;
+    const nombre = S.vista === 'anual' ? `calendario-${S.anio}` : `calendario-${MESES[+S.mes].toLowerCase()}-${S.anio}`;
+    pdf.save(nombre + '.pdf');
+  } catch (e) {
+    console.error(e);
+    alert('No se pudo generar el PDF: ' + (e && e.message ? e.message : e));
+  } finally {
+    ajustarZoom();
+    btn.disabled = false; btn.textContent = 'Descargar PDF'; estado.innerHTML = textoEstado;
+  }
+}
+
+/* ================= Controles ================= */
+function iniciar() {
+  $('cred-ccmc').src = LOGOS.ccmc; $('cred-lmc').src = LOGOS.lmc;
+  $('mes').innerHTML = MESES.map((n, i) => `<option value="${i}">${n}</option>`).join('');
+  const setRadio = (name, v) => { const el = document.querySelector(`input[name=${name}][value="${v}"]`); if (el) el.checked = true; };
+  $('paletas').innerHTML = PALETAS.map((p, i) =>
+    `<label><input type="radio" name="paleta" value="${i}"><span class="mu"><i style="background:${p.principal}"></i><i style="background:${p.feriado}"></i></span>${p.nombre}</label>`).join('');
+  $('anio').value = S.anio; setRadio('vista', S.vista); $('mes').value = S.mes;
+  setRadio('papel', S.papel); setRadio('orient', S.orient); setRadio('paleta', S.paleta); setRadio('logo', S.logo);
+  $('otro-turno').innerHTML = OTROS.map(t => `<option value="${t}">Turno ${t}</option>`).join('');
+  $('otro-turno').value = S.otro;
+  setRadio('turno', OTROS.includes(S.turno) ? 'otros' : S.turno); setRadio('sistema', S.sistema); $('inicio').value = S.inicio;
+  $('titulo').value = S.titulo; $('subtitulo').value = S.subtitulo;
+  $('foto-tam').value = S.fotoTam; $('foto-x').value = S.fotoX; $('foto-y').value = S.fotoY; $('foto-zoom').value = S.fotoZoom;
+  $('lunes').checked = S.lunes; $('lista').checked = S.lista; $('fuera').checked = S.fuera; $('minis').checked = S.minis;
+  $('extra').value = S.extra;
+  $('cumple').checked = S.cumple; $('cumples').value = S.cumples;
+
+  $('anio').addEventListener('input', e => { const v = parseInt(e.target.value, 10); if (v >= 1900 && v <= 2200) { S.anio = v; render(); } });
+  document.querySelectorAll('input[name=turno]').forEach(el => el.addEventListener('change', () => {
+    S.turno = el.value === 'otros' ? S.otro : el.value;
+    if (S.turno !== 'no' && S.turno !== '4x3' && !S.inicio) { S.inicio = `${S.anio}-01-01`; $('inicio').value = S.inicio; }
+    render();
+  }));
+  $('otro-turno').addEventListener('change', e => { S.otro = S.turno = e.target.value; render(); });
+  $('inicio').addEventListener('change', e => { S.inicio = e.target.value; render(); });
+  for (const n of ['vista','papel','orient','logo','sistema'])
+    document.querySelectorAll(`input[name=${n}]`).forEach(el => el.addEventListener('change', () => { S[n] = el.value; render(); }));
+  document.querySelectorAll('input[name=paleta]').forEach(el => el.addEventListener('change', () => { S.paleta = +el.value; render(); }));
+  $('mes').addEventListener('change', e => { S.mes = e.target.value; render(); });
+  $('titulo').addEventListener('input', e => { S.titulo = e.target.value; render(); });
+  $('subtitulo').addEventListener('input', e => { S.subtitulo = e.target.value; render(); });
+  $('foto-tam').addEventListener('input', e => { S.fotoTam = +e.target.value; render(); });
+  $('foto-x').addEventListener('input', e => { S.fotoX = +e.target.value; aplicarFoto(); });
+  $('foto-y').addEventListener('input', e => { S.fotoY = +e.target.value; aplicarFoto(); });
+  $('foto-zoom').addEventListener('input', e => { S.fotoZoom = +e.target.value; aplicarFoto(); });
+
+  // Arrastrar la foto en la vista previa
+  let drag = null;
+  $('hojas').addEventListener('pointerdown', e => {
+    const caja = e.target.closest('.foto'); if (!caja) return;
+    e.preventDefault();
+    const r = caja.getBoundingClientRect();
+    drag = { caja, x: e.clientX, y: e.clientY, fx: S.fotoX, fy: S.fotoY, w: r.width, h: r.height };
+    caja.classList.add('arrastrando'); caja.setPointerCapture(e.pointerId);
+  });
+  $('hojas').addEventListener('pointermove', e => {
+    if (!drag) return;
+    const lim = v => Math.max(0, Math.min(100, Math.round(v)));
+    S.fotoX = lim(drag.fx - (e.clientX - drag.x) / drag.w * 150);
+    S.fotoY = lim(drag.fy - (e.clientY - drag.y) / drag.h * 150);
+    aplicarFoto();
+  });
+  const soltar = () => { if (!drag) return; drag.caja.classList.remove('arrastrando'); drag = null; guardar(); };
+  $('hojas').addEventListener('pointerup', soltar);
+  $('hojas').addEventListener('pointercancel', soltar);
+  for (const k of ['lunes','lista','fuera','minis']) $(k).addEventListener('change', e => { S[k] = e.target.checked; render(); });
+  $('extra').addEventListener('input', e => { S.extra = e.target.value; render(); });
+  $('cumple').addEventListener('change', e => { S.cumple = e.target.checked; render(); });
+  $('cumples').addEventListener('input', e => { S.cumples = e.target.value; avisoPlanilla = ''; render(); });
+  $('bajar-planilla').addEventListener('click', bajarPlanilla);
+  $('xlsx').addEventListener('change', e => { leerPlanilla(e.target.files[0]); e.target.value = ''; });
+  const zona = $('zona-xlsx');
+  zona.addEventListener('dragover', e => { e.preventDefault(); zona.classList.add('encima'); });
+  zona.addEventListener('dragleave', () => zona.classList.remove('encima'));
+  zona.addEventListener('drop', e => { e.preventDefault(); zona.classList.remove('encima'); leerPlanilla(e.dataTransfer.files[0]); });
+  // Un archivo soltado fuera de la zona no debe abrirse en el navegador
+  window.addEventListener('dragover', e => e.preventDefault());
+  window.addEventListener('drop', e => e.preventDefault());
+
+  $('foto').addEventListener('change', e => {
+    const f = e.target.files[0]; if (!f) return;
+    if (fotoGeneral) URL.revokeObjectURL(fotoGeneral);
+    fotoGeneral = URL.createObjectURL(f); render();
+  });
+  $('quitar-foto').addEventListener('click', () => {
+    if (fotoGeneral) URL.revokeObjectURL(fotoGeneral);
+    fotoGeneral = null;
+    $('foto').value = ''; render();
+  });
+  $('imprimir').addEventListener('click', () => window.print());
+  $('descargar').addEventListener('click', descargarPDF);
+  window.addEventListener('resize', ajustarZoom);
+  render();
+}
+iniciar();
+
+/* ================= Dentro del sitio: avisa su alto al recuadro (iframe) para que no haya doble barra ================= */
+if (window.self !== window.top) {
+  document.documentElement.classList.add('en-sitio');
+  let altoPrev = 0;
+  const avisarAlto = () => {
+    const h = Math.ceil(document.documentElement.getBoundingClientRect().height);
+    if (Math.abs(h - altoPrev) > 2) { altoPrev = h; parent.postMessage({ tipo: 'ssup-app-alto', alto: h }, '*'); }
+  };
+  new ResizeObserver(avisarAlto).observe(document.body);
+  addEventListener('load', avisarAlto);
+  avisarAlto();
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,281 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Manual del Calendario imprimible · Supervisores Candelaria</title>
+<meta name="description" content="Manual paso a paso del Calendario imprimible: feriados de Chile para Atacama, turnos mineros, foto decorativa y descarga en PDF. App de www.supervisorescandelarialmc.cl.">
+<meta name="author" content="Manuel Ávalos C.">
+<meta name="publisher" content="www.supervisorescandelarialmc.cl">
+<meta name="copyright" content="www.supervisorescandelarialmc.cl">
+<link rel="author" href="https://www.supervisorescandelarialmc.cl">
+<!-- App de www.supervisorescandelarialmc.cl · Desarrollada por Manuel Ávalos C. -->
+<!-- Última actualización: versión 1.9 del 2026-nov-30 -->
+<style>
+:root{--accent:#1f5f8b;--hol:#c62828;--txt:#1d232a;--muted:#5d6873;--line:#dfe4e9;--bg:#f3f5f7}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;font-family:"Segoe UI",system-ui,-apple-system,Roboto,Arial,sans-serif;background:var(--bg);color:var(--txt);line-height:1.6;font-size:16px}
+header.portada{position:relative;color:#fff;background:#3a2a20 url("img/foto-mineria-escondida.jpg") center 45%/cover;padding:72px 20px 56px;text-align:center}
+header.portada::before{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(10,25,40,.30),rgba(10,25,40,.62))}
+header.portada>*{position:relative}
+header.portada h1{font-size:clamp(28px,5vw,44px);margin:0 0 8px;line-height:1.15}
+header.portada p{margin:0 auto;max-width:640px;font-size:17px;opacity:.95}
+.volver{display:inline-block;margin-top:22px;background:#fff;color:var(--accent);font-weight:700;padding:10px 18px;border-radius:8px;text-decoration:none}
+main{max-width:860px;margin:0 auto;padding:28px 16px 40px}
+nav.indice{background:#fff;border:1px solid var(--line);border-radius:10px;padding:16px 20px;margin-bottom:28px}
+nav.indice b{display:block;margin-bottom:6px}
+nav.indice ol{margin:0;padding-left:22px;columns:2;column-gap:28px}
+nav.indice a{color:var(--accent);text-decoration:none}
+section{background:#fff;border:1px solid var(--line);border-radius:10px;padding:22px 24px;margin-bottom:22px}
+section h2{margin:0 0 10px;font-size:22px;color:var(--accent);display:flex;gap:10px;align-items:center}
+section h2 .num{flex:none;width:32px;height:32px;border-radius:50%;background:var(--accent);color:#fff;font-size:16px;display:grid;place-items:center}
+section h3{font-size:17px;margin:18px 0 6px}
+figure{margin:16px 0}
+figure img{display:block;max-width:100%;height:auto;border:1px solid var(--line);border-radius:8px;box-shadow:0 2px 10px rgba(0,0,0,.06)}
+figure.panel img{max-width:340px;width:100%}
+figure figcaption{font-size:13.5px;color:var(--muted);margin-top:6px}
+.dos{display:grid;grid-template-columns:minmax(0,340px) minmax(0,1fr);gap:22px;align-items:start}
+.dos figure{margin:0}
+ul,ol{padding-left:22px}
+li{margin:3px 0}
+.tip{background:#eef5fb;border-left:4px solid var(--accent);padding:10px 14px;border-radius:0 8px 8px 0;margin:14px 0;font-size:15px}
+.ojo{background:#fff4e5;border-left:4px solid #e2620c;padding:10px 14px;border-radius:0 8px 8px 0;margin:14px 0;font-size:15px}
+table{border-collapse:collapse;width:100%;font-size:15px;margin:10px 0}
+th,td{border:1px solid var(--line);padding:6px 10px;text-align:left}
+th{background:#f4f6f8}
+.c{display:inline-block;width:14px;height:14px;border-radius:3px;vertical-align:-2px;margin-right:6px;border:1px solid rgba(0,0,0,.15)}
+.foto-mina{margin:16px 0}
+.foto-mina img{width:100%;border-radius:10px;display:block}
+.boton{display:inline-block;background:var(--accent);color:#fff;font-weight:600;padding:9px 16px;border-radius:8px;text-decoration:none;margin-top:6px}
+.marca{background:#fff;border-bottom:3px solid var(--accent);padding:10px 16px}
+.marca-in{max-width:860px;margin:0 auto;display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+.marca img{height:58px;width:auto;display:block}
+.marca .sitio{margin-left:auto;font-weight:700;color:var(--accent);text-decoration:none;font-size:15px}
+footer.creditos{text-align:center;color:var(--muted);font-size:14px;padding:10px 16px 40px}
+footer.creditos .logos{display:flex;justify-content:center;align-items:center;gap:26px;margin:6px 0 12px}
+footer.creditos .logos img{height:80px;width:auto}
+@media (max-width:520px){.marca .sitio{margin-left:0;width:100%;font-size:14px}.marca img{height:48px}}
+footer.creditos a{color:var(--accent);font-weight:600;text-decoration:none}
+footer.creditos .licencia{font-size:12.5px;margin-top:10px}
+@media (max-width:700px){
+  .dos{grid-template-columns:1fr}
+  nav.indice ol{columns:1}
+  section{padding:18px 16px}
+}
+</style>
+</head>
+<body>
+
+<div class="marca"><div class="marca-in">
+  <img src="img/logo-ccmc.png" alt="Logo del sindicato CCMC">
+  <img src="img/logo-lmc.png" alt="Logo del sindicato LMC">
+  <a class="sitio" href="https://www.supervisorescandelarialmc.cl" target="_blank" rel="noopener">www.supervisorescandelarialmc.cl</a>
+</div></div>
+
+<header class="portada">
+  <h1>Cómo usar el Calendario imprimible</h1>
+  <p>Arma tu calendario del año o de un mes, con los feriados de Chile para la Región de Atacama, tu turno marcado en colores y una foto a tu gusto. Después lo descargas en PDF y lo imprimes.</p>
+  <a class="volver" href="../index.html">← Volver al calendario</a>
+</header>
+
+<main>
+  <nav class="indice">
+    <b>Contenido</b>
+    <ol>
+      <li><a href="#vista">La pantalla</a></li>
+      <li><a href="#basico">Año, tipo y papel</a></li>
+      <li><a href="#titulo">Título, colores y logo</a></li>
+      <li><a href="#turno">Marcar tu turno</a></li>
+      <li><a href="#foto">Agregar una foto</a></li>
+      <li><a href="#cumple">Cumpleaños</a></li>
+      <li><a href="#opciones">Opciones y feriados extra</a></li>
+      <li><a href="#pdf">Descargar e imprimir</a></li>
+      <li><a href="#dudas">Preguntas frecuentes</a></li>
+    </ol>
+  </nav>
+
+  <section id="vista">
+    <h2><span class="num">1</span>La pantalla</h2>
+    <p>A la <b>izquierda</b> está el panel con todas las opciones. A la <b>derecha</b> ves cómo va a quedar la hoja impresa. Cada cambio que hagas se ve al instante.</p>
+    <figure><img src="img/01-general.jpg" alt="Pantalla completa del calendario: panel de opciones a la izquierda y vista previa del calendario anual a la derecha" loading="lazy">
+      <figcaption>Panel de opciones (izquierda) y vista previa de la hoja (derecha).</figcaption></figure>
+    <div class="tip">La app recuerda lo que elegiste la última vez en ese computador o celular. La foto no se guarda: hay que volver a cargarla.</div>
+  </section>
+
+  <section id="basico">
+    <h2><span class="num">2</span>Año, tipo y papel</h2>
+    <div class="dos">
+      <figure class="panel"><img src="img/02-panel-inicio.png" alt="Opciones de año, tipo de calendario y papel" loading="lazy"></figure>
+      <div>
+        <ul>
+          <li><b>Año:</b> escribe el año que quieres. Los feriados se calculan solos, incluidos los que cambian de fecha cada año (Semana Santa, San Pedro y San Pablo, Pueblos Indígenas, etc.).</li>
+          <li><b>Tipo de calendario:</b>
+            <ul>
+              <li><b>Anual</b>: los 12 meses en una hoja, con la lista de feriados al pie.</li>
+              <li><b>Mensual</b>: un solo mes con cuadros grandes para escribir. Al elegirlo aparece una lista para escoger el mes.</li>
+            </ul></li>
+          <li><b>Papel:</b> <b>Carta</b> o <b>Doble carta</b> (11×17 pulgadas), en <b>vertical</b> u <b>horizontal</b>.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section id="titulo">
+    <h2><span class="num">3</span>Título, colores y logo</h2>
+    <div class="dos">
+      <figure class="panel"><img src="img/03-panel-titulo.png" alt="Opciones de título, subtítulo, colores y logo" loading="lazy"></figure>
+      <div>
+        <ul>
+          <li><b>Título y subtítulo:</b> por ejemplo «Calendario» y el nombre de tu familia o de tu área.</li>
+          <li><b>Colores:</b> cuatro combinaciones. El primer color es el principal y el segundo marca los feriados.</li>
+          <li><b>Logo:</b> el del sindicato <b>CCMC</b> (viene marcado), el de <b>LMC</b> o sin logo. Va en la esquina inferior derecha.</li>
+          <li>Al pie de cada hoja siempre aparece www.supervisorescandelarialmc.cl.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section id="turno">
+    <h2><span class="num">4</span>Marcar tu turno</h2>
+    <p>El calendario pinta cada día según tu turno, para que veas de un vistazo cuándo trabajas y cuándo descansas.</p>
+    <table>
+      <tr><th>Color</th><th>Significa</th></tr>
+      <tr><td><span class="c" style="background:#ffe7a0"></span>Amarillo</td><td>Turno de día</td></tr>
+      <tr><td><span class="c" style="background:#d3dbf5"></span>Azul claro</td><td>Turno de noche</td></tr>
+      <tr><td><span class="c" style="background:#e2f2e5"></span>Verde</td><td>Descanso</td></tr>
+    </table>
+    <div class="dos">
+      <figure class="panel"><img src="img/04-panel-turno.png" alt="Opciones de turno 4x4 día y noche con fecha de inicio" loading="lazy"></figure>
+      <div>
+        <ol>
+          <li>Elige tu turno: <b>Sin turno</b>, <b>4x3</b>, <b>4x4</b> u <b>Otros turnos</b>.</li>
+          <li>Elige <b>Diurno</b> (solo de día) o <b>Día y noche</b>.</li>
+          <li>En <b>Primer día de un turno de día</b> pon la fecha en que empieza cualquiera de tus turnos de día. Sirve una fecha del pasado o del futuro: el ciclo se repite hacia adelante y hacia atrás.</li>
+        </ol>
+        <p>Abajo aparece cómo es el ciclo, para que confirmes que está bien.</p>
+      </div>
+    </div>
+    <h3>4x3</h3>
+    <p>Es fijo: trabajo de lunes a jueves y descanso de viernes a domingo. No necesita fecha de inicio.</p>
+    <h3>Otros turnos</h3>
+    <div class="dos">
+      <figure class="panel"><img src="img/06-panel-otros.png" alt="Opción Otros turnos con la lista desplegada en 10x10" loading="lazy"></figure>
+      <div>
+        <p>Al marcar <b>Otros turnos</b> aparece una lista con <b>7x7, 10x10, 14x14, 8x6 y 10x5</b>. El primer número son los días de trabajo y el segundo, los de descanso.</p>
+        <p>En <b>Día y noche</b>, un ciclo es de día y el siguiente de noche. Por ejemplo, en 7x7: 7 de día, 7 de descanso, 7 de noche y 7 de descanso.</p>
+      </div>
+    </div>
+    <figure><img src="img/05-mensual-turno.jpg" alt="Mes de agosto con turno 4x4 día y noche coloreado" loading="lazy">
+      <figcaption>Ejemplo: agosto con turno 4x4 día y noche. Cada cuadro dice «Día», «Noche» o «Descanso».</figcaption></figure>
+  </section>
+
+  <section id="foto">
+    <h2><span class="num">5</span>Agregar una foto</h2>
+    <p>Puedes poner una foto arriba del calendario: tu faena, tu familia, un paisaje. Si quieres probar, usa esta foto de una mina de cobre en el norte de Chile:</p>
+    <figure class="foto-mina">
+      <img src="img/foto-mineria-escondida.jpg" alt="Mina La Escondida: laderas de colores y un camino minero bajo el cielo azul del desierto" loading="lazy">
+      <figcaption>Mina La Escondida, Región de Antofagasta. Foto: Bachelot Pierre J-P, <a href="https://commons.wikimedia.org/wiki/File:Mina_La_Escondida_(Chile).jpg" target="_blank" rel="noopener">Wikimedia Commons</a>, licencia <a href="https://creativecommons.org/licenses/by-sa/3.0/deed.es" target="_blank" rel="noopener">CC BY-SA 3.0</a>.</figcaption>
+    </figure>
+    <a class="boton" href="img/foto-mineria-escondida.jpg" download>Descargar esta foto para probar</a>
+
+    <h3>Cómo se hace</h3>
+    <div class="dos">
+      <figure class="panel"><img src="img/07-panel-foto.png" alt="Controles de la foto decorativa: elegir archivo, quitar, alto, acercar y mover" loading="lazy"></figure>
+      <div>
+        <ol>
+          <li>En <b>Foto decorativa</b> pulsa <b>Elegir archivo</b> y busca la foto en tu computador o celular.</li>
+          <li><b>Alto:</b> cuánto espacio de la hoja ocupa la foto (en horizontal regula el ancho).</li>
+          <li><b>Acercar:</b> agranda la foto para recortar los bordes.</li>
+          <li><b>Mover ↔ y Mover ↕:</b> eligen qué parte de la foto se ve. También puedes <b>arrastrar la foto con el mouse</b> en la vista previa.</li>
+          <li><b>Quitar foto</b> la saca del calendario.</li>
+        </ol>
+        <div class="tip">Si la foto no se mueve hacia algún lado es porque ya se ve completa en esa dirección. Acércala un poco y podrás moverla.</div>
+      </div>
+    </div>
+    <figure><img src="img/08-anual-foto.jpg" alt="Calendario anual 2027 con la foto de la mina arriba" loading="lazy">
+      <figcaption>Calendario anual con la foto.</figcaption></figure>
+    <figure><img src="img/08b-mensual-foto.jpg" alt="Calendario mensual de septiembre con la foto de la mina arriba" loading="lazy">
+      <figcaption>Calendario mensual con la foto, el mes anterior y el siguiente en miniatura, y los feriados en rojo.</figcaption></figure>
+    <div class="ojo">Tu foto <b>no se sube a internet</b>: se queda en tu equipo y solo se usa para armar el calendario.</div>
+  </section>
+
+  <section id="cumple">
+    <h2><span class="num">6</span>Cumpleaños</h2>
+    <p>Puedes agregar los cumpleaños de tu familia o de tu equipo. En el calendario <b>anual</b> aparecen en un cuadro arriba, ordenados por mes, y cada día queda marcado con un círculo. En el <b>mensual</b>, el nombre aparece dentro del cuadro del día.</p>
+    <div class="dos">
+      <figure class="panel"><img src="img/11-panel-cumple.png" alt="Grupo Cumpleaños del panel: descargar planilla, zona para arrastrar el archivo y lista de cumpleaños" loading="lazy"></figure>
+      <div>
+        <ol>
+          <li>Marca <b>Agregar listado de cumpleaños</b>.</li>
+          <li>Pulsa <b>Descargar planilla Excel</b>. Se baja el archivo <code>planilla-cumpleanos.xlsx</code>.</li>
+          <li>Ábrelo y completa una persona por fila: <b>Nombre</b>, <b>Apellido</b>, <b>Día</b> y <b>Mes</b>. El mes puede ser un número (1 a 12) o el nombre (enero, febrero...). Borra las filas de ejemplo.</li>
+          <li>Guarda el archivo y <b>arrástralo</b> al recuadro punteado del panel, o pulsa <b>o elige el archivo</b>.</li>
+        </ol>
+        <p>Debajo aparece cuántos cumpleaños se cargaron y si alguna fila quedó fuera por un dato incompleto. También puedes escribirlos o corregirlos a mano en el cuadro, uno por línea: <code>08-01 Ana Pérez</code>.</p>
+      </div>
+    </div>
+    <div class="tip">En el calendario <b>anual</b> la foto decorativa se desactiva, porque el cuadro de cumpleaños usa ese espacio. En el <b>mensual</b> puedes usar la foto y los cumpleaños a la vez.</div>
+    <figure><img src="img/12-anual-cumple.jpg" alt="Calendario anual con el cuadro de cumpleaños arriba y los días marcados con un círculo" loading="lazy">
+      <figcaption>Calendario anual con 30 cumpleaños (nombres de ejemplo). El color del cuadro cambia según los colores que elijas.</figcaption></figure>
+    <figure><img src="img/13-mensual-cumple.jpg" alt="Calendario mensual de agosto con nombres de cumpleaños dentro de los días" loading="lazy">
+      <figcaption>En el mensual, cada nombre aparece en su día con una torta.</figcaption></figure>
+    <div class="ojo">La planilla y los nombres <b>no se suben a internet</b>: el calendario los lee en tu equipo y los recuerda solo en ese navegador.</div>
+  </section>
+
+  <section id="opciones">
+    <h2><span class="num">7</span>Opciones y feriados extra</h2>
+    <div class="dos">
+      <figure class="panel"><img src="img/09-panel-opciones.png" alt="Opciones de la semana, días de otros meses y feriados adicionales" loading="lazy"></figure>
+      <div>
+        <ul>
+          <li><b>La semana empieza el lunes:</b> si lo desmarcas, empieza el domingo.</li>
+          <li><b>Lista de feriados al pie</b> (solo anual).</li>
+          <li><b>Días del mes anterior y siguiente:</b> rellena los cuadros vacíos con números en gris.</li>
+          <li><b>Mes anterior y siguiente en miniatura</b> (solo mensual).</li>
+          <li><b>Feriados adicionales:</b> para elecciones u otros feriados que se decretan durante el año. Escribe uno por línea, con la fecha y el nombre, por ejemplo <code>2027-11-21 Elecciones</code>.</li>
+        </ul>
+        <p>Más abajo, en <b>Feriados del año</b>, está la lista completa para que la revises.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="pdf">
+    <h2><span class="num">8</span>Descargar e imprimir</h2>
+    <div class="dos">
+      <figure class="panel"><img src="img/10-panel-pdf.png" alt="Botones Descargar PDF e Imprimir directo" loading="lazy"></figure>
+      <div>
+        <h3 style="margin-top:0">Descargar PDF (recomendado)</h3>
+        <p>Pulsa <b>Descargar PDF</b> y espera unos segundos. El archivo sale en el tamaño exacto que elegiste y sin textos del navegador (fecha, dirección de la página). Ábrelo e imprímelo a <b>tamaño real (100 %)</b>.</p>
+        <h3>Imprimir directo</h3>
+        <p>Si prefieres imprimir sin descargar, en el cuadro de impresión revisa:</p>
+        <ul>
+          <li>Papel: el mismo que elegiste (Carta o Tabloide / Doble carta).</li>
+          <li>Márgenes: <b>Predeterminado</b> o <b>Ninguno</b>.</li>
+          <li>Desmarca <b>Encabezado y pie de página</b>.</li>
+          <li>Marca <b>Gráficos de fondo</b>, para que salgan los colores.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section id="dudas">
+    <h2><span class="num">9</span>Preguntas frecuentes</h2>
+    <h3>¿Por qué no aparece un feriado regional?</h3>
+    <p>El calendario trae los feriados nacionales válidos en la Región de Atacama. No incluye los que son solo de otras regiones, como el de Arica (7 de junio) o el de Chillán (20 de agosto).</p>
+    <h3>Mi turno sale corrido</h3>
+    <p>Revisa la fecha en <b>Primer día de un turno de día</b>: debe ser el primer día de un bloque de días, no un día cualquiera del medio.</p>
+    <h3>¿Funciona en el celular?</h3>
+    <p>Sí. El panel queda arriba y el calendario abajo. Para imprimir es más cómodo un computador.</p>
+    <h3>¿Necesito instalar algo o crear una cuenta?</h3>
+    <p>No. Todo funciona en el navegador y no se envían datos a ningún lado.</p>
+  </section>
+</main>
+
+<footer class="creditos">
+  <div class="logos"><img src="img/logo-ccmc.png" alt="Logo del sindicato CCMC"><img src="img/logo-lmc.png" alt="Logo del sindicato LMC"></div>
+  Esta app es de <a href="https://www.supervisorescandelarialmc.cl" target="_blank" rel="noopener">www.supervisorescandelarialmc.cl</a> y fue desarrollada por Manuel Ávalos C.
+  <div class="licencia">Foto de la mina: Bachelot Pierre J-P, Wikimedia Commons, CC BY-SA 3.0. Capturas de pantalla: elaboración propia.</div>
+</footer>
+</body>
+</html>
